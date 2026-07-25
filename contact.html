@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --card-bg: #ffffff;
+    --text: #1f2430;
+    --muted: #6b7280;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --danger: #ef4444;
+    --success: #16a34a;
+    --success-bg: #ecfdf3;
+    --border: #e5e7eb;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .container {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    margin-bottom: 28px;
+    font-size: 0.95rem;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 24px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #fafafa;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    background: #fff;
+  }
+
+  input.invalid,
+  textarea.invalid {
+    border-color: var(--danger);
+  }
+
+  input.invalid:focus,
+  textarea.invalid:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+  }
+
+  .field-error {
+    color: var(--danger);
+    font-size: 0.8rem;
+    min-height: 1.1em;
+  }
+
+  button.submit {
+    margin-top: 4px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  button.submit:hover {
+    background: var(--accent-hover);
+  }
+
+  .success-banner {
+    display: none;
+    background: var(--success-bg);
+    color: var(--success);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .success-banner.visible {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161c;
+      --card-bg: #1e2129;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #2c303a;
+      --shadow: 0 1px 3px rgba(0,0,0,0.4);
+      --success-bg: #0f2a1c;
+    }
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      background: #16181f;
+      color: var(--text);
+    }
+    input:focus,
+    textarea:focus {
+      background: #1e2129;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Contact Us</h1>
+    <p class="subtitle">Send us a message and we'll get back to you.</p>
+
+    <div class="card">
+      <div class="success-banner" id="success-banner">Your message has been sent. Thank you!</div>
+
+      <form id="contact-form" novalidate>
+        <div class="field">
+          <label for="name-input">Name</label>
+          <input type="text" id="name-input" autocomplete="name">
+          <div class="field-error" id="name-error"></div>
+        </div>
+
+        <div class="field">
+          <label for="email-input">Email</label>
+          <input type="email" id="email-input" autocomplete="email">
+          <div class="field-error" id="email-error"></div>
+        </div>
+
+        <div class="field">
+          <label for="message-input">Message</label>
+          <textarea id="message-input"></textarea>
+          <div class="field-error" id="message-error"></div>
+        </div>
+
+        <button type="submit" class="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const nameInput = document.getElementById('name-input');
+    const emailInput = document.getElementById('email-input');
+    const messageInput = document.getElementById('message-input');
+    const nameError = document.getElementById('name-error');
+    const emailError = document.getElementById('email-error');
+    const messageError = document.getElementById('message-error');
+    const successBanner = document.getElementById('success-banner');
+
+    const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setFieldState(input, errorEl, message) {
+      errorEl.textContent = message;
+      input.classList.toggle('invalid', Boolean(message));
+    }
+
+    function validateName() {
+      const value = nameInput.value.trim();
+      if (!value) {
+        setFieldState(nameInput, nameError, 'Name is required.');
+        return false;
+      }
+      setFieldState(nameInput, nameError, '');
+      return true;
+    }
+
+    function validateEmail() {
+      const value = emailInput.value.trim();
+      if (!value) {
+        setFieldState(emailInput, emailError, 'Email is required.');
+        return false;
+      }
+      if (!EMAIL_PATTERN.test(value)) {
+        setFieldState(emailInput, emailError, 'Please enter a valid email address.');
+        return false;
+      }
+      setFieldState(emailInput, emailError, '');
+      return true;
+    }
+
+    function validateMessage() {
+      // Message is optional; clear any stale error state.
+      setFieldState(messageInput, messageError, '');
+      return true;
+    }
+
+    nameInput.addEventListener('blur', validateName);
+    emailInput.addEventListener('blur', validateEmail);
+    nameInput.addEventListener('input', () => { if (nameInput.classList.contains('invalid')) validateName(); });
+    emailInput.addEventListener('input', () => { if (emailInput.classList.contains('invalid')) validateEmail(); });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      successBanner.classList.remove('visible');
+
+      const isNameValid = validateName();
+      const isEmailValid = validateEmail();
+      validateMessage();
+
+      if (!isNameValid || !isEmailValid) {
+        return;
+      }
+
+      form.reset();
+      [nameInput, emailInput, messageInput].forEach((el) => el.classList.remove('invalid'));
+      successBanner.classList.add('visible');
+    });
+  </script>
+</body>
+</html>
