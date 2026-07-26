@@ -73,21 +73,29 @@
   }
 
   input[type="text"],
-  input[type="url"] {
+  input[type="url"],
+  select {
     padding: 10px 12px;
     border: 1px solid var(--border);
     border-radius: 8px;
     font-size: 0.95rem;
+    font-family: inherit;
     background: #fafafa;
+    color: #000;
     transition: border-color 0.15s, box-shadow 0.15s;
   }
 
   input[type="text"]:focus,
-  input[type="url"]:focus {
+  input[type="url"]:focus,
+  select:focus {
     outline: none;
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
     background: #fff;
+  }
+
+  .hidden {
+    display: none;
   }
 
   button.submit {
@@ -133,6 +141,35 @@
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
     background: #fff;
+  }
+
+  .category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .filter-pill {
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+
+  .filter-pill:hover {
+    border-color: var(--accent);
+  }
+
+  .filter-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
   }
 
   .list-header {
@@ -187,14 +224,30 @@
     flex: 1;
   }
 
+  .bookmark-top-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
   .bookmark-title {
+    flex: 1;
+    min-width: 0;
     font-weight: 600;
     font-size: 0.98rem;
     color: var(--text);
     text-decoration: none;
-    display: block;
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .category-badge {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
     white-space: nowrap;
   }
 
@@ -211,11 +264,17 @@
     white-space: nowrap;
   }
 
-  .delete-btn {
+  .bookmark-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .delete-btn,
+  .edit-btn {
     flex-shrink: 0;
     border: none;
     background: transparent;
-    color: var(--danger);
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
@@ -224,9 +283,91 @@
     transition: background 0.15s, color 0.15s;
   }
 
+  .delete-btn {
+    color: var(--danger);
+  }
+
   .delete-btn:hover {
     background: #fee2e2;
     color: var(--danger-hover);
+  }
+
+  .edit-btn {
+    color: var(--accent);
+  }
+
+  .edit-btn:hover {
+    background: #eef2ff;
+    color: var(--accent-hover);
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 24px;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+    overflow-y: auto;
+    transform: translateY(-40px);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .modal-overlay.open .modal {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .modal h2 {
+    font-size: 1.2rem;
+    margin: 0 0 16px;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .cancel-btn {
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .cancel-btn:hover {
+    background: var(--bg);
   }
 
   .empty-state {
@@ -234,6 +375,14 @@
     color: var(--muted);
     padding: 32px 16px;
     font-size: 0.9rem;
+  }
+
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: 32px;
+    padding-top: 16px;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -247,17 +396,22 @@
     }
     input[type="text"],
     input[type="url"],
-    input[type="search"] {
+    input[type="search"],
+    select {
       background: #16181f;
       color: var(--text);
     }
     input[type="text"]:focus,
     input[type="url"]:focus,
-    input[type="search"]:focus {
+    input[type="search"]:focus,
+    select:focus {
       background: #1e2129;
     }
     .delete-btn:hover {
       background: #3b1d1d;
+    }
+    .edit-btn:hover {
+      background: #262a4d;
     }
   }
 </style>
@@ -277,6 +431,17 @@
           <label for="url-input">URL</label>
           <input type="url" id="url-input" placeholder="e.g. https://developer.mozilla.org" autocomplete="off">
         </div>
+        <div class="field">
+          <label for="category-select">Category</label>
+          <select id="category-select">
+            <option value="Uncategorized">Uncategorized</option>
+            <option value="__new__">+ Add new category...</option>
+          </select>
+        </div>
+        <div class="field hidden" id="new-category-field">
+          <label for="new-category-input">New category name</label>
+          <input type="text" id="new-category-input" placeholder="e.g. Work" autocomplete="off">
+        </div>
         <div class="error" id="form-error"></div>
         <button type="submit" class="submit">Add Bookmark</button>
       </form>
@@ -286,12 +451,45 @@
       <input type="search" id="search-input" placeholder="Search bookmarks by title..." autocomplete="off">
     </div>
 
+    <div class="category-filters" id="category-filters"></div>
+
     <div class="list-header">
       <h2>Your Bookmarks</h2>
       <span class="count" id="bookmark-count">0</span>
     </div>
 
     <ul class="bookmark-list" id="bookmark-list"></ul>
+
+    <footer class="footer">Copyright 2026</footer>
+  </div>
+
+  <div class="modal-overlay" id="edit-modal-overlay">
+    <div class="modal" id="edit-modal">
+      <h2>Edit Bookmark</h2>
+      <form id="edit-form">
+        <div class="field">
+          <label for="edit-title-input">Title</label>
+          <input type="text" id="edit-title-input" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="edit-url-input">URL</label>
+          <input type="url" id="edit-url-input" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="edit-category-select">Category</label>
+          <select id="edit-category-select"></select>
+        </div>
+        <div class="field hidden" id="edit-new-category-field">
+          <label for="edit-new-category-input">New category name</label>
+          <input type="text" id="edit-new-category-input" placeholder="e.g. Work" autocomplete="off">
+        </div>
+        <div class="error" id="edit-form-error"></div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" id="edit-cancel-btn">Cancel</button>
+          <button type="submit" class="submit">Save Changes</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script>
@@ -300,10 +498,40 @@
     const form = document.getElementById('bookmark-form');
     const titleInput = document.getElementById('title-input');
     const urlInput = document.getElementById('url-input');
+    const categorySelect = document.getElementById('category-select');
+    const newCategoryField = document.getElementById('new-category-field');
+    const newCategoryInput = document.getElementById('new-category-input');
     const formError = document.getElementById('form-error');
     const listEl = document.getElementById('bookmark-list');
     const countEl = document.getElementById('bookmark-count');
     const searchInput = document.getElementById('search-input');
+    const filtersEl = document.getElementById('category-filters');
+
+    const editModalOverlay = document.getElementById('edit-modal-overlay');
+    const editForm = document.getElementById('edit-form');
+    const editTitleInput = document.getElementById('edit-title-input');
+    const editUrlInput = document.getElementById('edit-url-input');
+    const editCategorySelect = document.getElementById('edit-category-select');
+    const editNewCategoryField = document.getElementById('edit-new-category-field');
+    const editNewCategoryInput = document.getElementById('edit-new-category-input');
+    const editFormError = document.getElementById('edit-form-error');
+    const editCancelBtn = document.getElementById('edit-cancel-btn');
+
+    let editingId = null;
+
+    const DEFAULT_CATEGORY = 'Uncategorized';
+    const CATEGORY_PALETTE = [
+      { bg: '#e0e7ff', text: '#3730a3' },
+      { bg: '#fce7f3', text: '#9d174d' },
+      { bg: '#dcfce7', text: '#166534' },
+      { bg: '#fef3c7', text: '#92400e' },
+      { bg: '#e0f2fe', text: '#075985' },
+      { bg: '#f3e8ff', text: '#6b21a8' },
+      { bg: '#ffe4e6', text: '#9f1239' },
+      { bg: '#ecfccb', text: '#3f6212' }
+    ];
+
+    let selectedCategory = 'All';
 
     function getBookmarks() {
       try {
@@ -324,12 +552,97 @@
       return url;
     }
 
+    function getCategory(bookmark) {
+      return bookmark.category && bookmark.category.trim() ? bookmark.category.trim() : DEFAULT_CATEGORY;
+    }
+
+    function getDistinctCategories(bookmarks) {
+      const set = new Set(bookmarks.map(getCategory));
+      set.delete(DEFAULT_CATEGORY);
+      return [DEFAULT_CATEGORY, ...Array.from(set).sort((a, b) => a.localeCompare(b))];
+    }
+
+    function getCategoryColor(category) {
+      if (category === DEFAULT_CATEGORY) {
+        return { bg: '#e5e7eb', text: '#374151' };
+      }
+      let hash = 0;
+      for (let i = 0; i < category.length; i++) {
+        hash = (hash * 31 + category.charCodeAt(i)) >>> 0;
+      }
+      return CATEGORY_PALETTE[hash % CATEGORY_PALETTE.length];
+    }
+
+    function populateCategorySelectEl(selectEl, allBookmarks, desiredValue) {
+      const categories = getDistinctCategories(allBookmarks);
+      const previousValue = desiredValue !== undefined ? desiredValue : selectEl.value;
+
+      selectEl.innerHTML = '';
+      categories.forEach((cat) => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        selectEl.appendChild(opt);
+      });
+      const newOpt = document.createElement('option');
+      newOpt.value = '__new__';
+      newOpt.textContent = '+ Add new category...';
+      selectEl.appendChild(newOpt);
+
+      if (previousValue === '__new__' || categories.includes(previousValue)) {
+        selectEl.value = previousValue;
+      } else {
+        selectEl.value = DEFAULT_CATEGORY;
+      }
+    }
+
+    function populateCategorySelect(allBookmarks) {
+      populateCategorySelectEl(categorySelect, allBookmarks);
+    }
+
+    function wireCategorySelectToggle(selectEl, newFieldEl, newInputEl) {
+      selectEl.addEventListener('change', () => {
+        if (selectEl.value === '__new__') {
+          newFieldEl.classList.remove('hidden');
+          newInputEl.focus();
+        } else {
+          newFieldEl.classList.add('hidden');
+          newInputEl.value = '';
+        }
+      });
+    }
+
+    function renderCategoryFilters(allBookmarks) {
+      const categories = getDistinctCategories(allBookmarks);
+      const names = ['All', ...categories];
+
+      filtersEl.innerHTML = '';
+      names.forEach((name) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-pill' + (name === selectedCategory ? ' active' : '');
+        btn.textContent = name;
+        btn.addEventListener('click', () => {
+          selectedCategory = name;
+          render();
+        });
+        filtersEl.appendChild(btn);
+      });
+    }
+
     function render() {
       const allBookmarks = getBookmarks();
+      renderCategoryFilters(allBookmarks);
+      populateCategorySelect(allBookmarks);
+
       const query = searchInput.value.trim().toLowerCase();
-      const bookmarks = query
-        ? allBookmarks.filter((b) => b.title.toLowerCase().includes(query))
-        : allBookmarks;
+      let bookmarks = allBookmarks;
+      if (query) {
+        bookmarks = bookmarks.filter((b) => b.title.toLowerCase().includes(query));
+      }
+      if (selectedCategory !== 'All') {
+        bookmarks = bookmarks.filter((b) => getCategory(b) === selectedCategory);
+      }
 
       countEl.textContent = bookmarks.length;
 
@@ -339,7 +652,7 @@
         empty.className = 'empty-state';
         empty.textContent = allBookmarks.length === 0
           ? 'No bookmarks yet. Add your first one above.'
-          : 'No bookmarks match your search.';
+          : 'No bookmarks match your filters.';
         listEl.appendChild(empty);
         return;
       }
@@ -352,6 +665,9 @@
         const info = document.createElement('div');
         info.className = 'bookmark-info';
 
+        const topRow = document.createElement('div');
+        topRow.className = 'bookmark-top-row';
+
         const link = document.createElement('a');
         link.className = 'bookmark-title';
         link.href = bookmark.url;
@@ -359,20 +675,42 @@
         link.rel = 'noopener noreferrer';
         link.textContent = bookmark.title;
 
+        const category = getCategory(bookmark);
+        const colors = getCategoryColor(category);
+        const badge = document.createElement('span');
+        badge.className = 'category-badge';
+        badge.textContent = category;
+        badge.style.background = colors.bg;
+        badge.style.color = colors.text;
+
+        topRow.appendChild(link);
+        topRow.appendChild(badge);
+
         const urlText = document.createElement('div');
         urlText.className = 'bookmark-url';
         urlText.textContent = bookmark.url;
 
-        info.appendChild(link);
+        info.appendChild(topRow);
         info.appendChild(urlText);
+
+        const actions = document.createElement('div');
+        actions.className = 'bookmark-actions';
+
+        const editBtn = document.createElement('button');
+        editBtn.className = 'edit-btn';
+        editBtn.textContent = 'Edit';
+        editBtn.addEventListener('click', () => openEditModal(bookmark));
 
         const deleteBtn = document.createElement('button');
         deleteBtn.className = 'delete-btn';
         deleteBtn.textContent = 'Delete';
         deleteBtn.addEventListener('click', () => deleteBookmark(bookmark.id));
 
+        actions.appendChild(editBtn);
+        actions.appendChild(deleteBtn);
+
         li.appendChild(info);
-        li.appendChild(deleteBtn);
+        li.appendChild(actions);
         listEl.appendChild(li);
       });
     }
@@ -382,6 +720,81 @@
       saveBookmarks(bookmarks);
       render();
     }
+
+    function openEditModal(bookmark) {
+      editingId = bookmark.id;
+      editFormError.textContent = '';
+      editTitleInput.value = bookmark.title;
+      editUrlInput.value = bookmark.url;
+      editNewCategoryField.classList.add('hidden');
+      editNewCategoryInput.value = '';
+      populateCategorySelectEl(editCategorySelect, getBookmarks(), getCategory(bookmark));
+      editModalOverlay.classList.add('open');
+    }
+
+    function closeEditModal() {
+      editModalOverlay.classList.remove('open');
+      editingId = null;
+    }
+
+    editCancelBtn.addEventListener('click', closeEditModal);
+
+    editModalOverlay.addEventListener('click', (e) => {
+      if (e.target === editModalOverlay) {
+        closeEditModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && editModalOverlay.classList.contains('open')) {
+        closeEditModal();
+      }
+    });
+
+    wireCategorySelectToggle(editCategorySelect, editNewCategoryField, editNewCategoryInput);
+
+    editForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      editFormError.textContent = '';
+
+      const title = editTitleInput.value.trim();
+      let url = editUrlInput.value.trim();
+
+      if (!title || !url) {
+        editFormError.textContent = 'Please fill in both title and URL.';
+        return;
+      }
+
+      url = normalizeUrl(url);
+
+      try {
+        new URL(url);
+      } catch {
+        editFormError.textContent = 'Please enter a valid URL.';
+        return;
+      }
+
+      let category;
+      if (editCategorySelect.value === '__new__') {
+        category = editNewCategoryInput.value.trim();
+        if (!category) {
+          editFormError.textContent = 'Please enter a category name.';
+          return;
+        }
+      } else {
+        category = editCategorySelect.value;
+      }
+
+      const bookmarks = getBookmarks();
+      const index = bookmarks.findIndex((b) => b.id === editingId);
+      if (index !== -1) {
+        bookmarks[index] = { ...bookmarks[index], title, url, category };
+        saveBookmarks(bookmarks);
+      }
+
+      closeEditModal();
+      render();
+    });
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -404,19 +817,36 @@
         return;
       }
 
+      let category;
+      if (categorySelect.value === '__new__') {
+        category = newCategoryInput.value.trim();
+        if (!category) {
+          formError.textContent = 'Please enter a category name.';
+          return;
+        }
+      } else {
+        category = categorySelect.value;
+      }
+
       const bookmarks = getBookmarks();
       bookmarks.unshift({
         id: Date.now().toString(36) + Math.random().toString(36).slice(2),
         title,
-        url
+        url,
+        category
       });
       saveBookmarks(bookmarks);
 
       titleInput.value = '';
       urlInput.value = '';
+      newCategoryInput.value = '';
+      newCategoryField.classList.add('hidden');
       titleInput.focus();
       render();
+      categorySelect.value = DEFAULT_CATEGORY;
     });
+
+    wireCategorySelectToggle(categorySelect, newCategoryField, newCategoryInput);
 
     searchInput.addEventListener('input', render);
 
